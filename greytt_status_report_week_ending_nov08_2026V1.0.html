@@ -1,0 +1,336 @@
+<title>Greytt Weekly Status Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: report header, sticky section nav (Summary, Destinations, Users, Sprint, Backlog & risks, Roadmap & next), one narrow column of sections, footer with data sources */
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --ink-2: #51606c;
+  --line: #dde3e7;
+  --accent: #0b6e6e;
+  --accent-soft: #dcefee;
+  --good: #1f7a45;
+  --good-soft: #def2e5;
+  --warn: #9a5b00;
+  --warn-soft: #fbecd0;
+  --bad: #a83232;
+  --bad-soft: #f8e1e1;
+  --info: #2a5fa8;
+  --info-soft: #e0eaf8;
+  --mute-soft: #e8ecef;
+  --font-head: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1519; --surface: #151f25; --ink: #e8eef1; --ink-2: #9aaab5; --line: #26333b;
+    --accent: #4fc0bd; --accent-soft: #14393a;
+    --good: #5fcf8a; --good-soft: #14301f; --warn: #f0b255; --warn-soft: #3a2a0c;
+    --bad: #f08a8a; --bad-soft: #3b1b1b; --info: #7fb0f0; --info-soft: #172c47; --mute-soft: #202c33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1519; --surface: #151f25; --ink: #e8eef1; --ink-2: #9aaab5; --line: #26333b;
+  --accent: #4fc0bd; --accent-soft: #14393a;
+  --good: #5fcf8a; --good-soft: #14301f; --warn: #f0b255; --warn-soft: #3a2a0c;
+  --bad: #f08a8a; --bad-soft: #3b1b1b; --info: #7fb0f0; --info-soft: #172c47; --mute-soft: #202c33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 20; }
+.inner { max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
+.top { background: var(--surface); }
+.top .inner { padding-block: 20px 14px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.meta { color: var(--ink-2); font-size: 0.85rem; }
+nav.sections { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.sections .inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav.sections a { flex: none; color: var(--ink-2); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 11px 10px; border-bottom: 2px solid transparent; }
+nav.sections a:hover { color: var(--ink); }
+nav.sections a.on { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .inner { padding-block: 8px 40px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-warn { color: var(--warn); background: var(--warn-soft); }
+.p-good { color: var(--good); background: var(--good-soft); }
+.p-info { color: var(--info); background: var(--info-soft); }
+.p-mute { color: var(--ink-2); background: var(--mute-soft); }
+.p-bad { color: var(--bad); background: var(--bad-soft); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.tile .n { font-family: var(--font-head); font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 0.8rem; color: var(--ink-2); margin-top: 2px; }
+section { padding-top: 32px; scroll-margin-top: calc(48px + env(safe-area-inset-top, 0px)); }
+.lead { margin: 0 0 14px; max-width: 65ch; }
+.sub { font-family: var(--font-head); font-size: 0.95rem; font-weight: 600; margin: 22px 0 10px; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+.rows { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 14px; border-top: 1px solid var(--line); align-items: start; }
+.row:first-child { border-top: 0; }
+.row .t { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.row .s { grid-column: 1 / -1; font-size: 0.82rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--ink-2); font-family: var(--font-body); font-size: 11px; }
+.chart .val { fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .bar { fill: var(--mute-soft); }
+.chart .hi { fill: var(--accent); }
+.chart .base { stroke: var(--line); }
+.hbars { display: flex; flex-direction: column; gap: 8px; }
+.hb { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2rem; gap: 8px; align-items: center; font-size: 0.85rem; }
+.hb .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb .track { background: var(--mute-soft); border-radius: 3px; height: 10px; overflow: hidden; }
+.hb .fill { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.hb .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.note { font-size: 0.8rem; color: var(--ink-2); margin: 10px 0 0; max-width: 65ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 420px; }
+th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); border-top: 0; font-weight: 600; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+ol.plain { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+button.theme { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 18px; font: inherit; font-size: 0.78rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+footer { border-top: 1px solid var(--line); background: var(--surface); }
+footer .inner { padding-block: 18px calc(24px); color: var(--ink-2); font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
+footer strong { color: var(--ink); font-family: var(--font-head); }
+@media (max-width: 420px) {
+  h1 { font-size: 1.4rem; }
+  .hb { grid-template-columns: 6rem minmax(0, 1fr) 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="top">
+  <div class="inner">
+    <div class="eyebrow">Greytt · Tech &amp; Product</div>
+    <h1>Weekly Status Report</h1>
+    <div class="meta">Week ending Nov 8, 2026 · Prepared Nov 10, 2026</div>
+    <button class="theme" id="themeBtn" type="button">Theme</button>
+  </div>
+</header>
+
+<nav class="sections" aria-label="Report sections">
+  <div class="inner">
+    <a href="#summary">Summary</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#users">Users</a>
+    <a href="#sprint">Sprint</a>
+    <a href="#backlog">Backlog &amp; risks</a>
+    <a href="#roadmap">Roadmap &amp; next</a>
+  </div>
+</nav>
+
+<main>
+<div class="inner">
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p class="lead"><span class="pill p-warn">Overall: Amber</span></p>
+    <p class="lead">The WhatsApp assistant is in staging for its 11 Nov deadline, but two items due the same day have not started and 11 older items are past deadline.</p>
+    <ul class="plain">
+      <li><strong>Shipped:</strong> Amplitude data in the Property Dashboard and the cleanup of internal itineraries in prod are at Moved to Production, ahead of their 4 Nov deadline.</li>
+      <li><strong>Progressed:</strong> the Journeys WhatsApp bot was integrated on 6 Nov and is in end-to-end testing with a real number.</li>
+      <li><strong>Usage:</strong> 48 itineraries, 39 of them by guests. Volume fell from 13 a day on 2–3 Nov to 1 on 7 Nov. 7 people completed the Escape quiz.</li>
+      <li><strong>Search:</strong> clicks per day are up 21% on the prior week, with a 60-click day on 6 Nov.</li>
+      <li><strong>Watch:</strong> Advertising Engine V2.0 and the HLD/LLD documentation, both due 11 Nov, are Not started and share one owner.</li>
+    </ul>
+    <div class="tiles" aria-label="Week at a glance">
+      <div class="tile"><div class="n">2</div><div class="l">Items at Moved to Production</div></div>
+      <div class="tile"><div class="n">48</div><div class="l">Itineraries generated</div></div>
+      <div class="tile"><div class="n">158</div><div class="l">Search clicks, 2–7 Nov</div></div>
+      <div class="tile"><div class="n">11</div><div class="l">Items past deadline</div></div>
+    </div>
+  </section>
+
+  <section id="destinations">
+    <h2>Destinations</h2>
+    <p class="lead">Users generated itineraries for 26 destinations. Bali and Bangkok made up 16 of the 48.</p>
+    <div class="grid2">
+      <div class="card"><h3>Top destinations</h3><div class="hbars" id="dest"></div></div>
+      <div class="card"><h3>Experience picked</h3><div class="hbars" id="exp"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Where itineraries come from</h3><div class="hbars" id="ctry"></div>
+        <p class="note">Country is recorded as both "India" (16) and "IN" (4); they are combined here.</p></div>
+      <div class="card"><h3>How they were generated</h3>
+        <ul class="plain" style="max-width:none">
+          <li>24 through chat</li>
+          <li>24 through the plan flow</li>
+          <li>46 of 48 include hotel suggestions</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="users">
+    <h2>Users</h2>
+    <p class="lead">39 of the 48 itineraries came from guests and 9 from signed-in users. Search sent 158 clicks from 2 to 7 Nov, a 7.3% click-through rate.</p>
+    <div class="card">
+      <h3>Itineraries generated per day</h3>
+      <svg id="chartItin" class="chart" role="img" aria-label="Itineraries generated per day, 2 to 8 November: 13, 13, 8, 4, 3, 1, 6"></svg>
+    </div>
+
+    <h3 class="sub">Escape quiz</h3>
+    <div class="card">
+      <p class="note" style="margin:0 0 8px">7 completions, all with a purchase amount of 0.</p>
+      <ul class="plain" style="max-width:none">
+        <li>6 of 7 plan trips themselves</li>
+        <li>6 of 7 spend under 15k a year</li>
+        <li>5 of 7 prefer a relaxed pace</li>
+        <li>5 of 7 want long, immersive trips</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">Search performance</h3>
+    <div class="card">
+      <h3>Search clicks per day</h3>
+      <svg id="chartSearch" class="chart" role="img" aria-label="Search clicks per day, 2 to 7 November: 18, 19, 14, 16, 60, 31"></svg>
+      <p class="note">6 Nov brought 60 clicks on 463 impressions. The export does not say why. The export ends 7 Nov.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>This week against the prior 7 days</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Measure</th><th class="r">26 Oct–1 Nov</th><th class="r">2–7 Nov</th></tr></thead>
+        <tbody>
+          <tr><td>Clicks per day</td><td class="r">21.7</td><td class="r">26.3</td></tr>
+          <tr><td>Impressions per day</td><td class="r">386</td><td class="r">361</td></tr>
+          <tr><td>Click-through rate</td><td class="r">5.6%</td><td class="r">7.3%</td></tr>
+          <tr><td>Average position</td><td class="r">10.0</td><td class="r">11.3</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Top pages, last 3 months (clicks)</h3><div class="hbars" id="pages"></div></div>
+      <div class="card"><h3>Top countries, last 3 months (clicks)</h3><div class="hbars" id="sc"></div>
+        <p class="note">8 Aug to 7 Nov: 1,020 clicks, 21,582 impressions. Desktop 512 clicks, mobile 487. "greytt" alone brought 169 clicks.</p></div>
+    </div>
+  </section>
+
+  <section id="sprint">
+    <h2>Sprint</h2>
+    <h3 class="sub" style="margin-top:0">Shipped and progressed</h3>
+    <div class="rows">
+      <div class="row"><div class="t">Amplitude data integration in Property Dashboard</div><span class="pill p-good">Moved to Production</span><div class="s"><span>partner.greytt.ai</span><span>govarthan</span><span>Due 4 Nov</span></div></div>
+      <div class="row"><div class="t">Delete internal itineraries created in prod</div><span class="pill p-good">Moved to Production</span><div class="s"><span>greytt.ai</span><span>govarthan</span><span>Due 4 Nov</span></div></div>
+      <div class="row"><div class="t">WhatsApp assistant for Journeys. Bot integrated 6 Nov, testing end to end.</div><span class="pill p-info">Moved to Staging</span><div class="s"><span>greytt.ai</span><span>rhvishnushankar</span><span>Due 11 Nov</span></div></div>
+    </div>
+    <p class="note">The tracker records status and deadline but not the date an item moved, so "shipped" means its status is Moved to Production and its deadline has passed.</p>
+
+    <h3 class="sub">In flight and due next</h3>
+    <div class="rows">
+      <div class="row"><div class="t">WhatsApp assistant for Journeys</div><span class="pill p-info">Staging</span><div class="s"><span>rhvishnushankar</span><span>Due 11 Nov</span></div></div>
+      <div class="row"><div class="t">Advertising Engine V2.0 / custom ad serving</div><span class="pill p-bad">Not started</span><div class="s"><span>govarthan</span><span>Due 11 Nov</span></div></div>
+      <div class="row"><div class="t">Technical documentation for Journeys (HLD / LLD)</div><span class="pill p-bad">Not started</span><div class="s"><span>govarthan</span><span>Due 11 Nov</span></div></div>
+      <div class="row"><div class="t">AI Engineering Upgrade (LLM orchestration, prompt management)</div><span class="pill p-warn">In progress</span><div class="s"><span>maddyrm</span><span>Due 30 Nov</span><span>Last note 9 Sep</span></div></div>
+      <div class="row"><div class="t">Analytics: predictive and demand forecasting</div><span class="pill p-mute">Not started</span><div class="s"><span>govarthan</span><span>Due 30 Nov</span></div></div>
+      <div class="row"><div class="t">Error email check (daily monitoring)</div><span class="pill p-mute">No status</span><div class="s"><span>sowmichitrarjs19</span><span>Due 30 Nov</span></div></div>
+      <div class="row"><div class="t">Management email list split, logged 6 Nov</div><span class="pill p-mute">Not started</span><div class="s"><span>Unassigned</span><span>No deadline</span><span>Low priority</span></div></div>
+      <div class="row"><div class="t">Algolia usage check, logged 4 Nov</div><span class="pill p-mute">No status</span><div class="s"><span>Unassigned</span><span>No deadline</span></div></div>
+    </div>
+  </section>
+
+  <section id="backlog">
+    <h2>Backlog &amp; risks</h2>
+    <p class="lead">11 items are past their deadline in the tracker. Some may be stale status rather than slipped work.</p>
+    <div class="rows">
+      <div class="row"><div class="t">B2B API Access V1</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 13 May</span></div></div>
+      <div class="row"><div class="t">Gemini Cloud API pricing (Critical)</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 12 Aug</span></div></div>
+      <div class="row"><div class="t">Amplitude installation affecting Google Analytics</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 19 Aug</span></div></div>
+      <div class="row"><div class="t">Improve overall site performance</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 19 Aug</span></div></div>
+      <div class="row"><div class="t">Test and compare Claude vs Gemini outcomes</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 26 Aug</span></div></div>
+      <div class="row"><div class="t">Investigation into Amplitude traffic</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 26 Aug</span></div></div>
+      <div class="row"><div class="t">Gemini vs Claude itinerary and audit cost comparison</div><span class="pill p-warn">In progress</span><div class="s"><span>Due 16 Sep</span></div></div>
+      <div class="row"><div class="t">B2B Intelligence Dashboard, B2B Property Dashboard, Custom Ads</div><span class="pill p-info">Staging</span><div class="s"><span>Due 19 Aug</span></div></div>
+      <div class="row"><div class="t">Lifetime Membership 50% discount page</div><span class="pill p-info">Staging</span><div class="s"><span>Due 7 Oct</span></div></div>
+    </div>
+    <ul class="plain" style="margin-top:14px">
+      <li><strong>Owner load:</strong> govarthan owns both 11 Nov items that have not started, plus the 30 Nov analytics work.</li>
+      <li><strong>Unowned work:</strong> the email list split and Algolia usage check have no owner or deadline.</li>
+      <li><strong>Decision:</strong> confirm whether the Claude vs Gemini items are finished (Claude is already used for itinerary generation) and close them. Decide whether the staging items go to production or are dropped.</li>
+    </ul>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap &amp; next</h2>
+    <ol class="plain">
+      <li>Finish end-to-end testing and release the WhatsApp assistant by 11 Nov.</li>
+      <li>Start Advertising Engine V2.0 and the Journeys HLD / LLD documentation, or agree a new date for each.</li>
+      <li>Clear the 11 overdue items: close, re-date or assign each.</li>
+      <li>Give the email list split and Algolia usage check an owner and a deadline.</li>
+      <li>Find out why itinerary volume fell after 3 Nov and what drove the 6 Nov search spike. Standardise country values in the export.</li>
+    </ol>
+    <p class="note">Later this month: AI Engineering Upgrade and predictive analytics, both due 30 Nov.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="inner">
+    <strong>Greytt Tech &amp; Product</strong>
+    <span>Week ending Nov 8, 2026 · Prepared Nov 10, 2026</span>
+    <span>Data sourced from weekly itinerary DB export, Greytt Tech project tracker &amp; Google Search Console</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function bars(id, labels, values, hiIdx) {
+    var svg = document.getElementById(id), W = 560, H = 190, top = 24, bot = 26, gap = 10;
+    var max = Math.max.apply(null, values), n = values.length, bw = (W - gap * (n + 1)) / n, out = '';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    out += '<line class="base" x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '"/>';
+    for (var i = 0; i < n; i++) {
+      var h = (H - bot - top) * values[i] / max, x = gap + i * (bw + gap), y = H - bot - h;
+      out += '<rect class="bar' + (i === hiIdx ? ' hi' : '') + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="2"><title>' + labels[i] + ': ' + values[i] + '</title></rect>';
+      out += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle">' + values[i] + '</text>';
+      out += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + labels[i] + '</text>';
+    }
+    svg.innerHTML = out;
+  }
+  function hb(id, data) {
+    var max = Math.max.apply(null, data.map(function (d) { return d[1]; })), h = '';
+    data.forEach(function (d) {
+      h += '<div class="hb"><span class="lab" title="' + d[0] + '">' + d[0] + '</span><span class="track"><span class="fill" style="width:' + (d[1] / max * 100) + '%"></span></span><span class="num">' + d[1] + '</span></div>';
+    });
+    document.getElementById(id).innerHTML = h;
+  }
+  bars('chartItin', ['Mon 2', 'Tue 3', 'Wed 4', 'Thu 5', 'Fri 6', 'Sat 7', 'Sun 8'], [13, 13, 8, 4, 3, 1, 6], 0);
+  bars('chartSearch', ['Mon 2', 'Tue 3', 'Wed 4', 'Thu 5', 'Fri 6', 'Sat 7'], [18, 19, 14, 16, 60, 31], 4);
+  hb('dest', [['Bali', 9], ['Bangkok', 7], ['Kyoto', 3], ['Phu Quoc', 2], ['Penang', 2], ['Da Nang', 2], ['Phuket', 2], ['Kuala Lumpur', 2], ['Udaipur', 2]]);
+  hb('exp', [['Top Attractions', 13], ['Relaxed & Chill', 12], ['Culture & History', 9], ['Natural Wonders', 4], ['Foodie Explorations', 4], ['Adventure & Sport', 3], ['Off the Beaten Path', 2], ['Arts & Theatre', 1]]);
+  hb('ctry', [['India', 20], ['Malaysia', 9], ['Australia', 3], ['South Africa', 2], ['Indonesia', 2]]);
+  hb('pages', [['Home page', 271], ['Solo travel for men over 50', 240], ['Best AI travel apps for over 50', 98], ['Travel groups over 50', 66], ['About Greytt', 48], ['Gentle hiking in Asia', 38]]);
+  hb('sc', [['United States', 178], ['Singapore', 154], ['India', 143], ['Australia', 66], ['Canada', 50], ['United Kingdom', 45]]);
+
+  var links = [].slice.call(document.querySelectorAll('nav.sections a'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy() {
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  try { var saved = localStorage.getItem('greytt-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('greytt-theme', next); } catch (e) {}
+  });
+})();
+</script>
