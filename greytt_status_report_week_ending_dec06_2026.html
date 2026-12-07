@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a5c32">
+<title>Greytt — Weekly Status Report | Week Ending Dec 6, 2026</title>
+<style>
+  :root {
+    --bg: #f0f7f2; --surface: #ffffff; --surface-tinted: #e6f3eb;
+    --accent: #1f6b3a; --accent-mid: #2e8b50; --accent-light: #4aab6b; --accent-pale: #c8e8d4; --accent-ultralight: #e6f5ec;
+    --header-bg: #1a5c32; --header-text: #ffffff; --header-sub: rgba(255,255,255,0.68); --header-label: rgba(255,255,255,0.42);
+    --border: rgba(31,107,58,0.13); --border-mid: rgba(31,107,58,0.22);
+    --text: #112318; --text-muted: #3d6349; --text-hint: #6f9a7b; --section-label: #4a8a5e;
+    --bar-track: rgba(31,107,58,0.10);
+    --green-badge-bg: #d1edd9; --green-badge-text: #155028;
+    --amber-badge-bg: #fef3d6; --amber-badge-text: #7a4a00;
+    --blue-badge-bg: #deeeff; --blue-badge-text: #0d3d7a;
+    --gray-badge-bg: #e8ede9; --gray-badge-text: #3d5442;
+    --red-badge-bg: #fde8e8; --red-badge-text: #7a1a1a;
+    --highlight-bg: #e0f0e7; --highlight-border: #2e8b50; --highlight-text: #1a5c32;
+    --delta-up: #1f6b3a; --delta-flat: #6f9a7b; --delta-down: #a32020;
+    --radius-lg: 12px; --radius-xl: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0f1a13; --surface:#16241b; --surface-tinted:#1b2e22; --accent:#7fd19b; --accent-mid:#5cbf7e; --accent-light:#4aab6b; --accent-pale:#2b5a3b; --accent-ultralight:#1d3626;
+    --header-bg:#123f23; --border:rgba(127,209,155,0.14); --border-mid:rgba(127,209,155,0.24); --text:#e4f1e8; --text-muted:#a9c7b2; --text-hint:#7fa38a; --section-label:#7fc095;
+    --bar-track:rgba(127,209,155,0.12); --green-badge-bg:#1e4a2c; --green-badge-text:#bfe9cc; --amber-badge-bg:#4a3810; --amber-badge-text:#f5d48a; --blue-badge-bg:#163456; --blue-badge-text:#b9d8ff;
+    --gray-badge-bg:#2a332d; --gray-badge-text:#c2cfc5; --red-badge-bg:#4d1c1c; --red-badge-text:#f6c0c0; --highlight-bg:#1b3324; --highlight-border:#4aab6b; --highlight-text:#cfe9d7; --delta-up:#7fd19b; --delta-flat:#7fa38a; --delta-down:#f08a8a; } }
+  :root[data-theme="dark"] {
+    --bg:#0f1a13; --surface:#16241b; --surface-tinted:#1b2e22; --accent:#7fd19b; --accent-mid:#5cbf7e; --accent-light:#4aab6b; --accent-pale:#2b5a3b; --accent-ultralight:#1d3626;
+    --header-bg:#123f23; --border:rgba(127,209,155,0.14); --border-mid:rgba(127,209,155,0.24); --text:#e4f1e8; --text-muted:#a9c7b2; --text-hint:#7fa38a; --section-label:#7fc095;
+    --bar-track:rgba(127,209,155,0.12); --green-badge-bg:#1e4a2c; --green-badge-text:#bfe9cc; --amber-badge-bg:#4a3810; --amber-badge-text:#f5d48a; --blue-badge-bg:#163456; --blue-badge-text:#b9d8ff;
+    --gray-badge-bg:#2a332d; --gray-badge-text:#c2cfc5; --red-badge-bg:#4d1c1c; --red-badge-text:#f6c0c0; --highlight-bg:#1b3324; --highlight-border:#4aab6b; --highlight-text:#cfe9d7; --delta-up:#7fd19b; --delta-flat:#7fa38a; --delta-down:#f08a8a; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; overflow-x: hidden; }
+
+  .header { background: var(--header-bg); padding: calc(22px + env(safe-area-inset-top)) 20px 18px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -50px; right: -20px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.04); pointer-events: none; }
+  .header::after { content: ''; position: absolute; bottom: -30px; right: 60px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,0.03); pointer-events: none; }
+  .header-eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--header-label); margin-bottom: 7px; }
+  .header h1 { font-size: 21px; font-weight: 500; color: var(--header-text); margin-bottom: 4px; }
+  .header-sub { font-size: 12px; color: var(--header-sub); }
+  .header-stripe { height: 3px; background: linear-gradient(90deg, var(--accent-light), var(--accent-pale)); border-radius: 2px; width: 52px; margin-top: 18px; }
+
+  .content { padding: 20px 16px; max-width: 620px; margin: 0 auto; }
+
+  .section-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em; color: var(--section-label); margin: 28px 0 10px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border-mid); }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+  .metric-card { background: var(--surface); border-radius: var(--radius-lg); border: 0.5px solid var(--border); padding: 14px 16px; position: relative; overflow: hidden; min-width: 0; }
+  .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-pale), var(--accent-ultralight)); }
+  .metric-label { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-bottom: 5px; }
+  .metric-value { font-size: 28px; font-weight: 500; color: var(--text); line-height: 1.0; font-variant-numeric: tabular-nums; }
+  .metric-delta { font-size: 11px; margin-top: 4px; }
+  .delta-up { color: var(--delta-up); } .delta-flat { color: var(--delta-flat); } .delta-down { color: var(--delta-down); }
+
+  .card { background: var(--surface); border-radius: var(--radius-lg); border: 0.5px solid var(--border); padding: 16px; margin-bottom: 10px; min-width: 0; }
+  .card-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 14px; }
+
+  .highlight-bar { background: var(--highlight-bg); border-left: 3px solid var(--highlight-border); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; padding: 12px 14px; font-size: 13px; color: var(--highlight-text); margin-bottom: 10px; line-height: 1.6; }
+  .highlight-bar strong { font-weight: 500; color: var(--accent); }
+
+  .dest-bar-row { margin-bottom: 11px; }
+  .dest-bar-row:last-child { margin-bottom: 0; }
+  .dest-bar-label { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .dest-bar-label span:last-child { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dest-bar-track { height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
+  .dest-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transition: width 0.3s; }
+
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; }
+  .day { text-align: center; }
+  .day-col { height: 72px; display: flex; align-items: flex-end; background: var(--bar-track); border-radius: 4px; overflow: hidden; }
+  .day-fill { width: 100%; background: linear-gradient(0deg, var(--accent), var(--accent-light)); border-radius: 4px 4px 0 0; transition: height .3s; }
+  .day-n { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .day-l { font-size: 10px; color: var(--text-hint); text-transform: uppercase; letter-spacing: .05em; }
+
+  .stat-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row-label { color: var(--text-muted); min-width: 0; }
+  .stat-row-value { font-weight: 500; color: var(--text); text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+  .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .badge-green { background: var(--green-badge-bg); color: var(--green-badge-text); }
+  .badge-amber { background: var(--amber-badge-bg); color: var(--amber-badge-text); }
+  .badge-blue { background: var(--blue-badge-bg); color: var(--blue-badge-text); }
+  .badge-gray { background: var(--gray-badge-bg); color: var(--gray-badge-text); }
+  .badge-red { background: var(--red-badge-bg); color: var(--red-badge-text); }
+
+  .progress-item { padding: 11px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .progress-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .progress-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .progress-name { font-weight: 500; color: var(--text); flex: 1; min-width: 0; }
+  .progress-desc { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+  .progress-meta { font-size: 11px; color: var(--text-hint); margin-top: 3px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .roadmap-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+  .roadmap-item:last-child { border-bottom: none; }
+  .roadmap-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .dot-green { background: var(--accent-mid); } .dot-amber { background: #e09b20; } .dot-gray { background: #aabfad; } .dot-blue { background: #2a74c0; } .dot-red { background: #c94a4a; }
+  .roadmap-text { flex: 1; min-width: 0; }
+  .roadmap-name { font-weight: 500; font-size: 13px; color: var(--text); margin-bottom: 2px; }
+  .roadmap-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  .note { font-size: 11px; color: var(--text-hint); margin: -2px 0 10px; line-height: 1.5; }
+
+  .footer { text-align: center; padding: 24px 20px calc(30px + env(safe-area-inset-bottom)); font-size: 11px; color: var(--text-hint); border-top: 0.5px solid var(--border); margin-top: 32px; line-height: 1.8; }
+  .footer-leaf { display: inline-block; width: 24px; height: 2px; background: var(--accent-pale); border-radius: 1px; vertical-align: middle; margin: 0 6px; }
+
+  /* tabs */
+  .tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 0.5px solid var(--border-mid); }
+  .tabs-inner { max-width: 620px; margin: 0 auto; display: flex; gap: 4px; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; scroll-snap-align: center; font: inherit; font-size: 13px; font-weight: 500; color: var(--text-muted); background: transparent; border: 0.5px solid transparent; border-radius: 20px; padding: 8px 14px; min-height: 36px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .tab:hover { background: var(--accent-ultralight); color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--header-bg); color: #fff; }
+  .tab:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+  .panel > .section-label:first-child, .panel > .note:first-child { margin-top: 4px; }
+  .panel { animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel { animation: none; } .dest-bar-fill, .day-fill { transition: none; } }
+  .tab-link { cursor: pointer; }
+  .tab-link:hover { border-color: var(--border-mid); }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .pager button { font: inherit; font-size: 13px; color: var(--accent); background: var(--surface); border: 0.5px solid var(--border-mid); border-radius: 20px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+  .pager button[hidden] { visibility: hidden; display: inline-block; }
+
+  @media (max-width: 400px) {
+    .two-col { grid-template-columns: 1fr; }
+    .metric-value { font-size: 26px; }
+    .metric-card { padding: 12px 13px; }
+  }
+  .dest-other { padding-top: 10px; border-top: 0.5px dashed var(--border-mid); margin-top: 4px; }
+  .dest-other .dest-bar-label { margin: 0; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Greytt &middot; Tech &amp; Product</div>
+  <h1>Weekly Status Report</h1>
+  <div class="header-sub">Week ending Dec 6, 2026 &nbsp;&middot;&nbsp; Prepared Dec 7, 2026</div>
+  <div class="header-stripe"></div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Report sections"><div class="tabs-inner"><button class="tab" role="tab" id="tab-summary" aria-controls="panel-summary" data-tab="summary">Summary</button><button class="tab" role="tab" id="tab-destinations" aria-controls="panel-destinations" data-tab="destinations">Destinations</button><button class="tab" role="tab" id="tab-users" aria-controls="panel-users" data-tab="users">Users</button><button class="tab" role="tab" id="tab-sprint" aria-controls="panel-sprint" data-tab="sprint">Sprint</button><button class="tab" role="tab" id="tab-backlog" aria-controls="panel-backlog" data-tab="backlog">Backlog &amp; risks</button><button class="tab" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" data-tab="roadmap">Roadmap &amp; next</button></div></nav>
+<div class="content">
+<section class="panel" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" hidden>
+  <div class="section-label">Platform activity &middot; Nov 30 &ndash; Dec 6</div>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-label">Itineraries generated</div>
+      <div class="metric-value">47</div>
+      <div class="metric-delta delta-flat">46 external &middot; 1 internal test</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Unique destinations</div>
+      <div class="metric-value">21</div>
+      <div class="metric-delta delta-up">Udaipur new at #2</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Registered quiz escapes</div>
+      <div class="metric-value">7</div>
+      <div class="metric-delta delta-flat">all free escapes ($0)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Itinerary revisions</div>
+      <div class="metric-value">5</div>
+      <div class="metric-delta delta-up">&uarr; from 0 &middot; 2 users</div>
+    </div>
+  </div>
+
+  <div class="highlight-bar">
+    <strong>Cleaner data, steady volume.</strong> With internal itineraries deleted and test accounts filtered from the export, only 1 of 47 itineraries this week is internal (a WhatsApp-assistant test), down from 14 in the w/e Nov 1 report. External volume is level at 46 vs 45 then. Bali still leads with 8, and Udaipur jumps to #2 with 6, though 5 of those came from one user. Families with children rose to 28% of itineraries (4% in the w/e Nov 1 report). Activity built through the week: 33 of 47 landed Thu&ndash;Sun.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Itineraries per day</div>
+    <div class="days"><div class="day"><div class="day-col"><div class="day-fill" style="height:50%"></div></div><div class="day-n">5</div><div class="day-l">Mon</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:50%"></div></div><div class="day-n">5</div><div class="day-l">Tue</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:40%"></div></div><div class="day-n">4</div><div class="day-l">Wed</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:80%"></div></div><div class="day-n">8</div><div class="day-l">Thu</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:100%"></div></div><div class="day-n">10</div><div class="day-l">Fri</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:70%"></div></div><div class="day-n">7</div><div class="day-l">Sat</div></div><div class="day"><div class="day-col"><div class="day-fill" style="height:80%"></div></div><div class="day-n">8</div><div class="day-l">Sun</div></div></div>
+  </div>
+
+  <div class="section-label">Sprint at a glance</div>
+  <div class="metric-grid">
+    <div class="metric-card tab-link" data-go="sprint"><div class="metric-label">Closed this week</div><div class="metric-value">5</div><div class="metric-delta delta-up">Vercel storage cut 99%&hellip;</div></div>
+    <div class="metric-card tab-link" data-go="sprint"><div class="metric-label">In progress</div><div class="metric-value">7</div><div class="metric-delta delta-flat">WhatsApp &amp; Sight Finder lead</div></div>
+    <div class="metric-card tab-link" data-go="backlog"><div class="metric-label">Open past deadline</div><div class="metric-value">12</div><div class="metric-delta delta-down">5 slipped this week</div></div>
+    <div class="metric-card tab-link" data-go="backlog"><div class="metric-label">Critical &amp; overdue</div><div class="metric-value">2</div><div class="metric-delta delta-down">logged Dec 1&ndash;2, due Dec 4</div></div>
+  </div>
+</section>
+
+<section class="panel" role="tabpanel" id="panel-destinations" aria-labelledby="tab-destinations" hidden>
+  <div class="section-label">Top destinations &middot; external users</div>
+  <div class="note">Excludes 1 internal WhatsApp-assistant test itinerary (Kyoto). Udaipur&rsquo;s 6 include 5 from a single user, who also made 4 of the week&rsquo;s revisions.</div>
+
+  <div class="card">
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Bali, Indonesia</span><span>8</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Udaipur, India</span><span>6</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Tokyo, Japan</span><span>5</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:62%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Kuala Lumpur, Malaysia</span><span>4</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:50%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Bangkok, Thailand</span><span>3</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:38%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Singapore, Singapore</span><span>3</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:38%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Phuket, Thailand</span><span>2</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:25%"></div></div>
+    </div>
+    <div class="dest-bar-row">
+      <div class="dest-bar-label"><span>Seoul, South Korea</span><span>2</span></div>
+      <div class="dest-bar-track"><div class="dest-bar-fill" style="width:25%"></div></div>
+    </div>
+    <div class="dest-bar-row dest-other">
+      <div class="dest-bar-label"><span>13 more at 1 each &middot; Brisbane, Ho Chi Minh City, Siem Reap, Agra, Mumbai, Thimphu, Taipei, Krabi, Bangalore, Osaka, Cebu, Hanoi, Guangzhou</span><span>13</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" role="tabpanel" id="panel-users" aria-labelledby="tab-users" hidden>
+  <div class="section-label">User profile snapshot</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Generation method</div>
+      <div class="stat-row"><span class="stat-row-label">Chat</span><span class="stat-row-value">63%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Plan (search)</span><span class="stat-row-value">37%</span></div>
+      <div class="stat-row"><span class="stat-row-label">WhatsApp (internal test)</span><span class="stat-row-value">1 itinerary</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Group type</div>
+      <div class="stat-row"><span class="stat-row-label">Couples</span><span class="stat-row-value">43%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Family w/ children</span><span class="stat-row-value">28%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Groups (3+ adults)</span><span class="stat-row-value">15%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Solo</span><span class="stat-row-value">13%</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Top user markets</div>
+      <div class="stat-row"><span class="stat-row-label">India (IN)</span><span class="stat-row-value">49%</span></div>
+      <div class="stat-row"><span class="stat-row-label">SE Asia (PH/ID/MY)</span><span class="stat-row-value">32%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Australia (AU)</span><span class="stat-row-value">7%</span></div>
+      <div class="stat-row"><span class="stat-row-label">Other (OM/BD/ZA/BN/FI)</span><span class="stat-row-value">12%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Travel cadence (quiz, n=7)</div>
+      <div class="stat-row"><span class="stat-row-label">Long immersive</span><span class="stat-row-value">43%</span></div><div class="stat-row"><span class="stat-row-label">Spontaneous</span><span class="stat-row-value">29%</span></div><div class="stat-row"><span class="stat-row-label">Short quality</span><span class="stat-row-value">29%</span></div>
+    </div>
+  </div>
+  <div class="note">Markets based on 41 external itineraries with a known country; 5 carry no country.</div>
+
+  <div class="section-label">Top experience types this week</div>
+
+  <div class="card">
+    <div class="stat-row"><span class="stat-row-label">Relaxed &amp; Chill</span><span class="stat-row-value">24%</span></div><div class="stat-row"><span class="stat-row-label">Top Attractions</span><span class="stat-row-value">22%</span></div><div class="stat-row"><span class="stat-row-label">Culture &amp; History</span><span class="stat-row-value">20%</span></div><div class="stat-row"><span class="stat-row-label">Adventure &amp; Sport</span><span class="stat-row-value">15%</span></div><div class="stat-row"><span class="stat-row-label">Natural Wonders</span><span class="stat-row-value">9%</span></div>
+    <div class="stat-row"><span class="stat-row-label">Foodie Explorations / Shopping Fantasy / Off the Beaten Path</span><span class="stat-row-value">11%</span></div>
+  </div>
+
+  <div class="section-label">Engagement &middot; revisions</div>
+  <div class="card">
+    <div class="stat-row"><span class="stat-row-label">Revisions this week</span><span class="stat-row-value">5 (0 in w/e Nov 1)</span></div>
+    <div class="stat-row"><span class="stat-row-label">Regenerate activities</span><span class="stat-row-value">3</span></div>
+    <div class="stat-row"><span class="stat-row-label">Trip details edit</span><span class="stat-row-value">1</span></div>
+    <div class="stat-row"><span class="stat-row-label">Full regenerate</span><span class="stat-row-value">1</span></div>
+  </div>
+  <div class="note">Two signed-in users drove all revisions: one reworked a Udaipur itinerary 4 times, one regenerated a Bali trip.</div>
+</section>
+
+<section class="panel" role="tabpanel" id="panel-sprint" aria-labelledby="tab-sprint" hidden>
+  <div class="section-label">Tech &amp; product &middot; sprint progress</div>
+
+  <div class="card">
+    <div class="card-title">Shipped / completed this week</div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Vercel deployment &amp; function storage clean-up</span>
+        <span class="badge badge-green">Completed</span>
+      </div>
+      <div class="progress-desc">Vercel started charging for storage, so retention was set to 30 days across all deployment types. Deployment storage dropped from 174.36&nbsp;GB to 1.04&nbsp;GB and function storage from 23.58&nbsp;GB to 12.61&nbsp;GB (Nov 2 &rarr; Dec 2). Estimated cost is now about $1.37/month.</div>
+      <div class="progress-meta">greytt.ai &middot; Madhavan &middot; Critical &middot; due Dec 4</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Exclude internal test itineraries from weekly report</span>
+        <span class="badge badge-green">Completed</span>
+      </div>
+      <div class="progress-desc">The weekly itinerary export now shows only real user itineraries. It is already visible in this week&rsquo;s data: 1 internal itinerary vs 14 in the w/e Nov 1 report.</div>
+      <div class="progress-meta">greytt.ai &middot; Govarthan</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">WhatsApp assistant &rarr; Klaviyo sync</span>
+        <span class="badge badge-green">Completed</span>
+      </div>
+      <div class="progress-desc">Users who chat with the WhatsApp assistant are now synced to Klaviyo as profiles, with conversation data and events available for marketing follow-ups.</div>
+      <div class="progress-meta">greytt.ai &middot; Govarthan &middot; High &middot; due Nov 30</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">B2B partner platform: admin aggregated analytics</span>
+        <span class="badge badge-green">Completed</span>
+      </div>
+      <div class="progress-desc">The admin view now shows total impressions, clicks and CTR across all partner campaigns.</div>
+      <div class="progress-meta">partner.greytt.ai &middot; Dravinesh &middot; due Nov 30</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Greytt Curated: Top 10 APAC Hotels section</span>
+        <span class="badge badge-green">Completed</span>
+      </div>
+      <div class="progress-desc">Section content refreshed.</div>
+      <div class="progress-meta">greytt.ai &middot; Vishnu &middot; due Nov 30</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">In progress</div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Sight Finder dashboard</span>
+        <span class="badge badge-red">Overdue</span>
+      </div>
+      <div class="progress-desc">Same logic and ranking as the existing Hotel Finder dashboard, applied to sights.</div>
+      <div class="progress-meta">partner.greytt.ai &middot; Govarthan &middot; Critical &middot; logged Dec 1, due Dec 4</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Read-only login: Greytt Score Automation</span>
+        <span class="badge badge-red">Overdue</span>
+      </div>
+      <div class="progress-desc">Gives a view-only login so people can see audit results and reports without being able to edit or delete data.</div>
+      <div class="progress-meta">Dravinesh &middot; Critical &middot; logged Dec 2, due Dec 4</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">WhatsApp assistant for Journeys</span>
+        <span class="badge badge-red">Overdue</span>
+      </div>
+      <div class="progress-desc">Nine-module build, now with a new &ldquo;Where are you travelling from?&rdquo; step to capture departure location. The first WhatsApp-generated itinerary appeared in prod on Nov 30 (internal test). Klaviyo sync is done.</div>
+      <div class="progress-meta">Vishnu &middot; due Dec 2</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Destinations landing page</span>
+        <span class="badge badge-red">Overdue</span>
+      </div>
+      <div class="progress-desc">Adds a Destinations item to the main nav, a page of thumbnails for the top 30 cities, and a footer dropdown. Destination stories are going into Storyblok, and the next 10 cities (Goa, Adelaide, Kyoto, Phu Quoc, Taipei, Da Nang, Pattaya, Chiang Mai, Osaka, Penang) were added Dec 1.</div>
+      <div class="progress-meta">greytt.ai &middot; Vishnu &middot; due Dec 2</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">AI Engineering Upgrade (prompt management v2)</span>
+        <span class="badge badge-gray">Status not set</span>
+      </div>
+      <div class="progress-desc">Moves prompts out of code into a versioned DB store with editing and rollback. Langfuse was set up on Nov 27. Ownership has moved to Dravinesh.</div>
+      <div class="progress-meta">Dravinesh &middot; due Dec 2 &middot; status blank in tracker</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Technical documentation: Journeys HLD / LLD</span>
+        <span class="badge badge-amber">In progress</span>
+      </div>
+      <div class="progress-desc">Now owned, with a working doc started. This was unassigned in the w/e Nov 1 report.</div>
+      <div class="progress-meta">Govarthan &middot; due Dec 9</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Itinerary loading card: live stage text</span>
+        <span class="badge badge-amber">In progress</span>
+      </div>
+      <div class="progress-desc">Replaces the static loading message with live stages: generating title, description, hotels, then images.</div>
+      <div class="progress-meta">greytt.ai &middot; Vishnu &middot; due Dec 16</div>
+    </div>
+  </div>
+
+  <div class="section-label">Also closed since the last report (Nov)</div>
+  <div class="card">
+    <div class="stat-row"><span class="stat-row-label">Mobile PageSpeed performance</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Nearby competitor auto-selection</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Amplitude data in Property Dashboard</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Delete internal itineraries in Prod</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">User access management for Greytt</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">New owner for moves.greytt.com</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Contact page: support@ / connect@ split</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Postmaster subdomain + report redirect</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Management email list split</span><span class="badge badge-green">Completed</span></div>
+    <div class="stat-row"><span class="stat-row-label">Tripmojo AI exploration</span><span class="badge badge-green">Completed</span></div>
+  </div>
+</section>
+
+<section class="panel" role="tabpanel" id="panel-backlog" aria-labelledby="tab-backlog" hidden>
+  <div class="section-label">In-flight, on hold &amp; not started</div>
+
+  <div class="card">
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">B2B API Access / Portal v2</span>
+        <span class="badge badge-red">Not started</span>
+      </div>
+      <div class="progress-desc">v1 still has open items: reliable hotel score API with docs, rate limits and a clear error for removed hotels, plus a locked 9-priority preference list. v2 adds sight scores, bulk scoring, hotel lookup with saved weights, and score-change notifications.</div>
+      <div class="progress-meta">partner.greytt.ai &middot; Govarthan &middot; due Nov 11, not started</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">B2B dashboards + Custom Ads (staging)</span>
+        <span class="badge badge-amber">Staging</span>
+      </div>
+      <div class="progress-desc">B2B Intelligence Dashboard (Consumer), B2B Property Dashboard and Custom Ads have been in staging since the Aug 19 deadline, more than 3.5 months, and still need a go-live decision.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">B2B API Access v1</span>
+        <span class="badge badge-amber">In progress</span>
+      </div>
+      <div class="progress-desc">Open since the May 13 deadline. The pending v1 items are now tracked under Portal v2.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Advertising Engine v2.0 / custom ad serving</span>
+        <span class="badge badge-gray">Not started</span>
+      </div>
+      <div class="progress-desc">Deadline moved from Nov 11 to Dec 31 with no start yet. Covers partner portal and auth, creative uploads, hotel mapping CSV, approval workflow, promo codes, and 50+ targeting.</div>
+      <div class="progress-meta">Govarthan &middot; due Dec 31</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Analytics: predictive + demand forecasting</span>
+        <span class="badge badge-gray">Not started</span>
+      </div>
+      <div class="progress-desc">Deadline moved from Nov 30 to Dec 31.</div>
+      <div class="progress-meta">Govarthan &middot; due Dec 31</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Meta CAPI integration via GTM</span>
+        <span class="badge badge-gray">Hold</span>
+      </div>
+      <div class="progress-desc">On hold. Implementation instructions have been shared.</div>
+      <div class="progress-meta">Govarthan &middot; due Dec 31</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Gemini vs Claude cost comparison</span>
+        <span class="badge badge-amber">In progress</span>
+      </div>
+      <div class="progress-desc">Comparison sheets have been ready since September (deadline Sep 16). No model decision has been logged.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Daily error email check</span>
+        <span class="badge badge-gray">Not started</span>
+      </div>
+      <div class="progress-desc">Due Nov 30 and not started.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Watch items</div>
+
+  <div class="card">
+    <div class="stat-row"><span class="stat-row-label">Open items past deadline</span><span class="stat-row-value">12 items</span></div>
+    <div class="stat-row"><span class="stat-row-label">Slipped this week (due Dec 2&ndash;4)</span><span class="stat-row-value">5 items</span></div>
+    <div class="stat-row"><span class="stat-row-label">Critical items logged &amp; missed in same week</span><span class="stat-row-value">2 items</span></div>
+    <div class="stat-row"><span class="stat-row-label">Items in staging &gt; 3 months</span><span class="stat-row-value">3 items</span></div>
+    <div class="stat-row"><span class="stat-row-label">Status blank (AI Eng Upgrade, Lifetime 50% page)</span><span class="stat-row-value">2 items</span></div>
+    <div class="stat-row"><span class="stat-row-label">Duplicate HLD/LLD rows still in RTB</span><span class="stat-row-value">2 rows</span></div>
+    <div class="stat-row"><span class="stat-row-label">&ldquo;Date Completed&rdquo; column filled</span><span class="stat-row-value">0 of 12 Dec items</span></div>
+  </div>
+  <div class="note">Completed items are counted by status plus deadline, because completion dates are still not logged.</div>
+</section>
+
+<section class="panel" role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" hidden>
+  <div class="section-label">Engineering roadmap &middot; status</div>
+
+  <div class="card">
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-green"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">Cost Controls &amp; 3rd-party cost tracking</div>
+        <div class="roadmap-desc">Vercel storage cut to about $1.37/month this week, on top of Cost Plan v2.0 (Vercel functions, Neon resize) from October.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-green"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">User access management</div>
+        <div class="roadmap-desc">UAM review of ownership and access across all Greytt accounts was completed in November, and the new Moves site owner is set.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-amber"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">Conversational channels: Voice + WhatsApp</div>
+        <div class="roadmap-desc">Voice concierge is live. The WhatsApp assistant is in build, Klaviyo sync is done, and it produced its first itinerary in prod.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-amber"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">LLM Orchestration + Prompt Management</div>
+        <div class="roadmap-desc">Langfuse is set up for prompt management v2, and the move of prompts from code into a DB store is under way.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-amber"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">Ad Targeting + Arbitration / Engagement Analytics</div>
+        <div class="roadmap-desc">In progress. Ad Engine v2.0 is not started (due Dec 31).</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-red"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">API Gateway + Partner Auth (B2B)</div>
+        <div class="roadmap-desc">v1 is open since May, and Portal v2 has not started past its Nov 11 date.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot dot-gray"></div>
+      <div class="roadmap-text">
+        <div class="roadmap-name">Payments + Refunds + Ledger / HA transactions</div>
+        <div class="roadmap-desc">Not started. Tied to the booking engine.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Upcoming priorities &middot; week of Dec 7</div>
+
+  <div class="card">
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Close the two Critical items</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Ship the Sight Finder dashboard and the read-only Greytt Score login. Both missed their Dec 4 dates.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">WhatsApp assistant &rarr; launch readiness</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Finish the departure-location step and the hardening module, set a revised date, and decide on a soft launch now that Klaviyo sync is live.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Destinations landing page &rarr; prod</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Finish the Storyblok stories for the top 30 cities plus the next 10, then ship the nav item and footer dropdown.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">HLD / LLD documentation</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Due Dec 9. Delete the two duplicate RTB rows at the same time.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Re-plan B2B Portal v2 &amp; Ad Engine v2</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Both are not started and both depend on Govarthan. Pick one for December and move the other into January.</div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-name">Tracker hygiene</span>
+        <span class="badge badge-blue">Next</span>
+      </div>
+      <div class="progress-desc">Set statuses for AI Eng Upgrade and the Lifetime 50% page, and fill in the &ldquo;Date Completed&rdquo; column.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="footer">
+  Greytt Tech &amp; Product <span class="footer-leaf"></span> Week ending Dec 6, 2026<br>
+  Prepared Dec 7, 2026 &nbsp;&middot;&nbsp; Data sourced from weekly itinerary DB export &amp; Greytt Tech project tracker (v15)
+</div>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+  const keys=tabs.map(t=>t.dataset.tab);
+  const pager=document.createElement('div');pager.className='pager';
+  const prev=document.createElement('button'),next=document.createElement('button');pager.append(prev,next);
+  document.querySelector('.content').appendChild(pager);
+  function cur(){const t=tabs.find(t=>t.getAttribute('aria-selected')==='true');return t?t.dataset.tab:keys[0];}
+  function grow(sel,prop){document.querySelectorAll(sel).forEach(el=>{const v=el.dataset.v||(el.dataset.v=el.style[prop]);el.style[prop]='0%';setTimeout(()=>el.style[prop]=v,60);});}
+  function show(k,focus,scroll){
+    if(!keys.includes(k)) k=keys[0];
+    tabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on){t.scrollIntoView({block:'nearest',inline:'center'});if(focus)t.focus();}});
+    panels.forEach(p=>p.hidden=p.id!=='panel-'+k);
+    const i=keys.indexOf(k);
+    prev.hidden=i===0; next.hidden=i===keys.length-1;
+    if(i>0) prev.textContent='← '+tabs[i-1].textContent;
+    if(i<keys.length-1) next.textContent=tabs[i+1].textContent+' →';
+    grow('#panel-'+k+' .dest-bar-fill','width'); grow('#panel-'+k+' .day-fill','height');
+    try{history.replaceState(null,'','#'+k);}catch(e){}
+    try{localStorage.setItem('greytt-wsr-tab',k);}catch(e){}
+    if(scroll){const nav=document.querySelector('.tabs');const top=nav.getBoundingClientRect().top+window.scrollY;if(window.scrollY>top)window.scrollTo({top:top});}
+  }
+  prev.onclick=()=>show(keys[keys.indexOf(cur())-1],false,true);
+  next.onclick=()=>show(keys[keys.indexOf(cur())+1],false,true);
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab,false,true)));
+  document.querySelector('.tabs').addEventListener('keydown',e=>{
+    const i=keys.indexOf(cur());
+    if(e.key==='ArrowRight'){show(keys[(i+1)%keys.length],true,true);e.preventDefault();}
+    if(e.key==='ArrowLeft'){show(keys[(i-1+keys.length)%keys.length],true,true);e.preventDefault();}
+  });
+  document.querySelectorAll('.tab-link').forEach(el=>el.addEventListener('click',()=>show(el.dataset.go,false,true)));
+  // swipe between tabs on touch devices
+  let sx=null,sy=null;
+  const c=document.querySelector('.content');
+  c.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+  c.addEventListener('touchend',e=>{
+    if(sx===null)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){const i=keys.indexOf(cur());const j=dx<0?i+1:i-1;if(j>=0&&j<keys.length)show(keys[j],false,true);}
+  },{passive:true});
+  let start=location.hash.slice(1);
+  if(!keys.includes(start)){try{start=localStorage.getItem('greytt-wsr-tab')||'';}catch(e){start='';}}
+  show(start);
+})();
+
+</script>
+</body>
+</html>
